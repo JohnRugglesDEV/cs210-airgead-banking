@@ -1,7 +1,34 @@
-# Airgead Banking – CS210 Portfolio Reflection
+# Airgead Banking
 
-## Summary of the Project
-The *Airgead Banking* project is a financial calculator designed to help users visualize how their savings can grow over time. It takes an initial investment, optional monthly deposits, an annual interest rate, and a number of years, then displays a yearly breakdown of account balances. This project demonstrates my ability to use C++ to build interactive, data-driven applications that process user input, perform calculations, and present results in a clear and organized format.
+**C++17 · Southern New Hampshire University · CS 210**
+
+How much of a balance comes from deposits, and how much from interest? This console application prints two annual reports, one with recurring deposits and one without. Each shows the closing balance and interest earned that year.
+
+## Build and run
+
+From the directory containing all three source files, use a C++17 compiler such as GCC.
+
+```bash
+g++ -std=c++17 -O2 main.cpp InvestmentCalculator.cpp -o AirgeadBanking
+./AirgeadBanking
+```
+
+In Windows PowerShell with MinGW installed, use the same build command and run `.\AirgeadBanking.exe`.
+
+## Check the results
+
+Enter the starting balance, monthly deposit, annual percentage rate and number of years in that order. Enter 12 for 12%.
+
+| Inputs | Without deposits | With deposits | What this checks |
+| --- | ---: | ---: | --- |
+| 1000, 50, 0, 1 | $1,000.00 | $1,600.00 | Twelve deposits with no interest |
+| 1000, 0, 12, 1 | $1,126.83 | $1,126.83 | Monthly compounding with identical cash flows |
+
+The second case earns $126.83 in interest. Both reports should agree because the monthly deposit is zero.
+
+## How it works
+
+[main.cpp](main.cpp) validates input, prints the reports and prompts for another run. [InvestmentCalculator.h](InvestmentCalculator.h) defines the interface. [InvestmentCalculator.cpp](InvestmentCalculator.cpp) adds each monthly deposit **before** calculating interest, so the first deposit earns twelve months of interest in year one.
 
 ## What I Did Well
 I did particularly well with the structure and readability of the code. I used separate functions and classes to keep calculations and display logic organized, which made debugging and updates much easier. I also added clear prompts and formatted output tables that make the results user-friendly and professional-looking. My focus on input validation and logical flow helped ensure that the program runs smoothly and provides accurate results.
@@ -18,24 +45,3 @@ From this project, I gained strong experience in modular design, object-oriented
 ## Maintainability, Readability, and Adaptability
 I focused heavily on making the program readable by using consistent indentation, clear variable names, and in-line comments to explain key sections of code. The logic is organized into functions and classes that make the program easy to maintain or expand, such as by adding new financial features or switching to another output format like CSV or JSON. This modular design ensures that anyone viewing or using my code can quickly understand and adapt it.
 
-# Airgead Banking — CS 210 Portfolio Submission
-
-## Overview
-Airgead Banking is a C plus plus console program that models investment growth. The user enters an initial deposit, an optional monthly deposit, an annual interest rate, and a number of years, the program then displays yearly balance tables, both without monthly deposits and with monthly deposits. This project demonstrates interactive input handling, correct compound interest calculations, formatted console output, and clean program structure using multiple source files.
-
-## Repository structure
-- `main.cpp` entry point, input, output, orchestration
-- `InvestmentCalculator.h` class interface
-- `InvestmentCalculator.cpp` class implementation
-
-## How to build and run
-
-### Option A, GCC or Clang from a terminal
-Windows with MinGW w64, macOS, or Linux
-
-```bash
-# compile
-g++ -std=c++17 -O2 main.cpp InvestmentCalculator.cpp -o AirgeadBanking
-
-# run
-./AirgeadBanking        # on Windows you can run AirgeadBanking.exe
